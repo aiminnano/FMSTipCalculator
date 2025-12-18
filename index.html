@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <title>Frontend Mentor | Tip calculator app</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+
+    *{
+      box-sizing: border-box;
+    }
+    body{
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+
+      gap: 0px;
+      margin: 0;
+      font-family: "Space Mono", monospace;
+      background-color: hsl(185, 41%, 84%);
+    }
+    
+    .logo{
+      
+      
+    }
+    main{
+      display: flex;
+      background-color: white;
+      padding: 20px;
+      gap: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 720px;
+    }
+    .v{
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .values{
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      width: 100%;
+      max-width: 320px;
+    }
+    label{
+      font-size: 14px;
+      color: hsl(186, 14%, 43%);
+      font-weight: 700;
+    }
+    input[type=number]{
+      font: inherit;
+      font-size: 24px;
+      color: hsl(183, 100%, 15%);
+      font-weight: 700;
+      background-color: hsl(187, 36%, 95%);
+      border: 0;
+      border-radius: 5px;
+      padding: 4px;
+      width: 100%;
+      -moz-appearance: textfield;
+      appearance: textfield;
+      text-align: right;
+    }
+    input[type=number]:focus{
+      outline: 2px solid hsl(172, 67%, 45%);
+      
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    }
+    
+    .bill{
+      
+    }
+    .bill-amount{
+      position: relative;
+    }
+    .bill-amount img{
+      position: absolute;
+      left: 15px;
+      top: 14px;
+      pointer-events: none;
+    }
+    
+    .tip-percentage-selection{
+      display: grid;
+      grid-template-columns: 98px 98px 98px;
+      grid-template-rows: 40px 40px;
+      gap: 12px;
+    }
+    .percentage{
+      font: inherit;
+      color: white;
+      background-color: hsl(183, 100%, 15%);
+      border: 0px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .percentage:hover{
+      border: 2px solid hsl(184, 14%, 56%);
+    }
+    .custom-input-number{
+      font: inherit;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .people-count{
+      
+    }
+    .num-people-container{
+      position: relative;
+    }
+    .num-people-container img{
+      position: absolute;
+      top: 14px;
+      left: 15px;
+      pointer-events: none;
+    }
+    .people-count-labels{
+      display: flex;
+      justify-content: space-between;
+    }
+    .error-people-count{
+      font-size: 14px;
+      font-weight: 700;
+      color: orange;
+    }
+    .error-effect{
+      border: 2px solid orange;
+      border-radius: 5px;
+    }
+    .calculations{
+      position: relative;
+      background-color: hsl(183, 100%, 15%);
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .tip-container{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .total-container{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .s{
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .amount-container{
+      display: flex;
+      justify-content: space-between;
+    }
+    .amount{
+      font-size: 38px;
+      font-weight: 700;
+      color: hsl(172, 67%, 45%);
+    }
+    .header{
+      color: hsl(189, 47%, 97%);
+      font-size: 14px;
+    }
+    .person{
+      color: hsl(184, 14%, 56%);
+      font-size: 12px;
+    }
+    .reset-btn-container{
+      margin-top: auto;
+
+    }
+    .reset-btn{
+      font: inherit;
+      background-color: hsl(172, 67%, 45%);
+      border: none;
+      border-radius: 4px;
+      color: hsl(183, 100%, 15%);
+      font-weight: 700;
+      width: 100%;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .reset-btn:hover{
+      background-color: hsl(185, 41%, 84%);
+    }
+    .selected[aria-checked = "true"]{
+      background-color: hsl(185, 41%, 84%);
+      color: hsl(183, 100%, 15%);
+    }
+    input[type=number]::placeholder{
+      color: hsl(186, 14%, 43%);
+    }
+    @media(max-width: 375px){
+      body{
+        gap: 40px;
+      }
+      main{
+        flex-direction: column;
+        width: 100%;
+        max-width: 375px;
+        border-radius: 25px;
+        padding: 30px;
+      }
+      .values{
+        width: 100%;
+        max-width: 375px;
+      
+      }
+      .tip-percentage-selection{
+        grid-template-columns: 150px 150px;
+        grid-template-rows: 40px 40px 40px;
+      }
+      .calculations{
+        width: 100%;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+
+  <header class="logo">
+    <img src="./images/logo.svg" alt="logo" class="logo">
+  </header>
+  <main>
+    
+    <div class="values">
+      <div class="bill v">
+        <label for="bill">Bill</label>
+        <div class="bill-amount">
+          <img src="./images/icon-dollar.svg" alt="">
+          <input type="number" name="bill" class="bill-input" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="tip-selector v">
+        <label for="tips">Select Tip %</label>
+        <div class="tip-percentage-selection" role="radiogroup" >
+          <button type="button" role="radio" aria-checked="false" data-value="5" class="percentage">5%</button>
+          <button type="button" role="radio" aria-checked="false" data-value="10" class="percentage">10%</button>
+          <button type="button" role="radio" aria-checked="false" data-value="15" class="percentage">15%</button>
+          <button type="button" role="radio" aria-checked="false" data-value="25" class="percentage">25%</button>
+          <button type="button" role="radio" aria-checked="false" data-value="50" class="percentage">50%</button>
+          <input type="number" placeholder="Custom" class="custom-input-number" min="0">
+        </div>
+        
+      </div>
+      <div class="people-count v">
+        <div class="people-count-labels"><label for="heads">Number of People</label><div class="error-people-count"></div></div>
+        <div class="num-people-container">
+          <img src="./images/icon-person.svg" alt="">
+          <input type="number" name="heads" class="num-people " placeholder="0" min="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="calculations">
+      <div class="tip-container">
+        <div class="tip s">
+          <div class="header">Tip Amount</div>
+          <div class="person">/ person</div>
+        </div>
+        <div class="tip-amount amount">$0.00</div>
+      </div>
+      <div class="total-container">
+        <div class="total s">
+          <div class="header">Total</div>
+          <div class="person">/ person</div>
+        </div>
+        <div class="total-amount amount">$0.00</div>
+      </div>  
+      <div class="reset-btn-container"><button class="reset-btn">RESET</button></div>
+      
+    </div>
+  </main>  
+    <footer class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Aimin</a>.
+    </footer>
+
+  <script>
+    document.querySelectorAll('.percentage').forEach(button => {
+      button.addEventListener('click', () => {
+        const group = button.closest('.tip-percentage-selection');
+
+        group.querySelectorAll('.percentage').forEach(btn => {
+          btn.setAttribute('aria-checked', 'false')
+          btn.classList.remove('selected');
+        });
+        button.setAttribute('aria-checked', 'true'); 
+        button.classList.add('selected');
+        const selectedValue = button.dataset.value;
+
+        document.querySelector('.custom-input-number').value = '';
+        calculateTip();
+      });
+    });
+
+    document.querySelector('.custom-input-number').addEventListener('input', () => {
+        document.querySelectorAll('.percentage').forEach(btn => {
+          btn.setAttribute('aria-checked', 'false')
+          btn.classList.remove('selected');
+        });
+        calculateTip();
+    });
+    document.querySelector('.bill-input').addEventListener('input', calculateTip);
+    document.querySelector('.num-people').addEventListener('input', calculateTip);
+
+    function calculateTip (percentage){
+      const billInput = document.querySelector('.bill-input');
+      const billAmount = parseFloat(billInput.value) || 0;
+      const numPeople = document.querySelector('.num-people')
+      const numberOfPeople = parseFloat(numPeople.value) || 0;
+      const customInput = document.querySelector('.custom-input-number');
+      const customInputAmount = parseFloat(customInput.value) || 0;
+      
+
+      document.querySelector('.num-people-container').classList.remove('error-effect')
+      document.querySelector('.error-people-count').textContent = "";
+      
+      const selectedButton = document.querySelector('.percentage[aria-checked="true"]');
+      if(numberOfPeople <= 0 ){
+        document.querySelector('.num-people-container').classList.add('error-effect')
+        document.querySelector('.error-people-count').textContent = "Can't be zero";
+        resetOutputs();
+        return
+      }
+      let selectedPercetage = 0
+      if(selectedButton){
+        selectedPercetage = parseFloat(selectedButton.dataset.value);
+      }
+      else if(customInputAmount > 0){
+        selectedPercetage = customInputAmount; 
+      }
+      
+      
+      
+      let tipPerPerson = billAmount * (selectedPercetage / 100);
+      let totalTipCombined = tipPerPerson * numberOfPeople;
+      let finalTotal = (billAmount + totalTipCombined) / numberOfPeople;
+      /*  if(percentage === "5%"){
+          tipPerPerson = billAmount * (5 / 100);
+          totalTipCombined = tipPerPerson * numberOfPeople;
+          finalTotal = (billAmount + totalTipCombined) / numberOfPeople;
+        }else if(percentage === "10%"){
+          tipPerPerson = billAmount * (10 / 100);
+          totalTipCombined = tipPerPerson * numberOfPeople;
+          finalTotal = (billAmount + totalTipCombined) / numberOfPeople;
+        }else if(percentage === "15%"){
+          tipPerPerson = billAmount * (15 / 100);
+          totalTipCombined = tipPerPerson * numberOfPeople;
+          finalTotal = (billAmount + totalTipCombined) / numberOfPeople;
+        }else if(percentage === "25%"){
+          tipPerPerson = billAmount * (25 / 100);
+          totalTipCombined = tipPerPerson * numberOfPeople;
+          finalTotal = (billAmount + totalTipCombined) / numberOfPeople;
+        }else if(percentage === "50%"){
+          tipPerPerson = billAmount * (50 / 100);
+          totalTipCombined = tipPerPerson * numberOfPeople;
+          finalTotal = (billAmount + totalTipCombined) / numberOfPeople;*/
+
+      document.querySelector('.tip-amount').textContent = `$${tipPerPerson.toFixed(2)}`;
+      document.querySelector('.total-amount').textContent = `$${finalTotal.toFixed(2)}`
+    }
+    function resetOutputs(){
+      document.querySelector('.tip-amount').textContent = "$0.00";
+      document.querySelector('.total-amount').textContent = "$0.00";
+    }
+    document.querySelector('.reset-btn').addEventListener('click', () => {
+      document.querySelector('.bill-input').value = "";
+      document.querySelector('.num-people').value = "";
+      document.querySelector('.custom-input-number').value = "";
+      document.querySelectorAll('.percentage').forEach(button =>{
+        button.setAttribute('aria-checked', 'false');
+        button.classList.remove('selected');
+      });
+      resetOutputs();
+    });
+    resetOutputs();
+  </script>
+</body>
+</html>
